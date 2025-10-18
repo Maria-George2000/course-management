@@ -1,0 +1,21 @@
+<div *ngIf="loading">Loading courses...</div>
+<table *ngIf="!loading">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Description</th>
+      <th>Instructor</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr
+      *ngFor="let course of courses"
+      (click)="goToCourseDetails(course.id)"
+      style="cursor: pointer"
+    >
+      <td>{{ course.title }}</td>
+      <td>{{ course.description }}</td>
+      <td>{{ course.instructor}}</td>
+    </tr>
+  </tbody>
+</table>

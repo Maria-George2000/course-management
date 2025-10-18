@@ -1,0 +1,28 @@
+<form [formGroup]="users" (ngSubmit)="submit()" class="login-form">
+  <div>
+    <input
+      type="email"
+      formControlName="email"
+      placeholder="Enter your email"
+    />
+    <small *ngIf="users.get('email')?.touched && users.get('email')?.invalid">
+      <span *ngIf="users.get('email')?.errors?.['required']">Email is required</span>
+      <span *ngIf="users.get('email')?.errors?.['email']">Invalid email format</span>
+    </small>
+  </div>
+  <div>
+    <input
+      type="password"
+      formControlName="password"
+      placeholder="Enter your password"
+    />
+    <small *ngIf="users.get('password')?.touched && users.get('password')?.invalid">
+      <span *ngIf="users.get('password')?.errors?.['required']">Password is required</span>
+      <span *ngIf="users.get('password')?.errors?.['minlength']">Password must be at least 6 characters</span>
+    </small>
+  </div>
+  <div>
+    <button type="submit" [disabled]="users.invalid">Login</button>
+  </div>
+
+</form>

@@ -1,0 +1,11 @@
+<div>
+  <button (click)="backToCourses()">Back to Courses</button>
+  <div *ngIf="loading">Loading course details...</div>
+  <div *ngIf="error">{{ error }}</div>
+
+  <div *ngIf="course && !loading">
+    <h2>{{ course.title }}</h2>
+    <p><strong>Description:</strong> {{ course.description }}</p>
+    <p *ngIf="course.instructor"><strong>Instructor:</strong> {{ course.instructor }}</p>
+  </div>
+</div>
